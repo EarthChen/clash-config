@@ -1,0 +1,265 @@
+# Profile Enhancement Merge Template for Clash Verge
+#
+# 用 rule-providers 规则集整体替换订阅自带的内联 rules（顶层序列由 merge 覆盖）。
+# 规则源：
+#   - Loyalsoldier/clash-rules（Clash 专用，持续更新）
+#   - ACL4SSR/ACL4SSR Clash/Providers/Ruleset（服务细分规则，持续更新）
+# 规则指向的组名：新组定义在 groups 模板 gRtBRkIpS0Lx.yaml；
+#   🎮 Steam 登录/下载、🎮 Steam 商店/社区、📺 动画疯、🌏 爱奇艺&哔哩哔哩、
+#   🎓学术网站、🛑 拦截广告、🇨🇳 国内网站、🐟 漏网之鱼 沿用订阅自带组。
+# 注意：cncidr 必须用 raw.githubusercontent.com（jsDelivr 返回异常空文件）。
+
+rule-providers:
+  # ------------------------- Loyalsoldier/clash-rules -------------------------
+  loyalsoldier-applications:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/applications.txt"
+    path: ./ruleset/loyalsoldier-applications.yaml
+    interval: 86400
+  loyalsoldier-private:
+    type: http
+    behavior: domain
+    url: "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/private.txt"
+    path: ./ruleset/loyalsoldier-private.yaml
+    interval: 86400
+  loyalsoldier-reject:
+    type: http
+    behavior: domain
+    url: "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/reject.txt"
+    path: ./ruleset/loyalsoldier-reject.yaml
+    interval: 86400
+  loyalsoldier-icloud:
+    type: http
+    behavior: domain
+    url: "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/icloud.txt"
+    path: ./ruleset/loyalsoldier-icloud.yaml
+    interval: 86400
+  loyalsoldier-apple:
+    type: http
+    behavior: domain
+    url: "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/apple.txt"
+    path: ./ruleset/loyalsoldier-apple.yaml
+    interval: 86400
+  loyalsoldier-google:
+    type: http
+    behavior: domain
+    url: "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/google.txt"
+    path: ./ruleset/loyalsoldier-google.yaml
+    interval: 86400
+  loyalsoldier-proxy:
+    type: http
+    behavior: domain
+    url: "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+    path: ./ruleset/loyalsoldier-proxy.yaml
+    interval: 86400
+  loyalsoldier-direct:
+    type: http
+    behavior: domain
+    url: "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/direct.txt"
+    path: ./ruleset/loyalsoldier-direct.yaml
+    interval: 86400
+  loyalsoldier-gfw:
+    type: http
+    behavior: domain
+    url: "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/gfw.txt"
+    path: ./ruleset/loyalsoldier-gfw.yaml
+    interval: 86400
+  loyalsoldier-tld-not-cn:
+    type: http
+    behavior: domain
+    url: "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/tld-not-cn.txt"
+    path: ./ruleset/loyalsoldier-tld-not-cn.yaml
+    interval: 86400
+  loyalsoldier-lancidr:
+    type: http
+    behavior: ipcidr
+    url: "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/lancidr.txt"
+    path: ./ruleset/loyalsoldier-lancidr.yaml
+    interval: 86400
+  loyalsoldier-cncidr:
+    type: http
+    behavior: ipcidr
+    url: "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/cncidr.txt"
+    path: ./ruleset/loyalsoldier-cncidr.yaml
+    interval: 86400
+  loyalsoldier-telegramcidr:
+    type: http
+    behavior: ipcidr
+    url: "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/telegramcidr.txt"
+    path: ./ruleset/loyalsoldier-telegramcidr.yaml
+    interval: 86400
+
+  # ------------------------------ ACL4SSR 服务规则 ------------------------------
+  acl4ssr-ai:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/AI.yaml"
+    path: ./ruleset/acl4ssr-ai.yaml
+    interval: 86400
+  acl4ssr-scholar:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Scholar.yaml"
+    path: ./ruleset/acl4ssr-scholar.yaml
+    interval: 86400
+  acl4ssr-steam:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Steam.yaml"
+    path: ./ruleset/acl4ssr-steam.yaml
+    interval: 86400
+  acl4ssr-steamcn:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/SteamCN.yaml"
+    path: ./ruleset/acl4ssr-steamcn.yaml
+    interval: 86400
+  acl4ssr-game-download:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/GameDownload.yaml"
+    path: ./ruleset/acl4ssr-game-download.yaml
+    interval: 86400
+  acl4ssr-netflix:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Netflix.yaml"
+    path: ./ruleset/acl4ssr-netflix.yaml
+    interval: 86400
+  acl4ssr-youtube:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/YouTube.yaml"
+    path: ./ruleset/acl4ssr-youtube.yaml
+    interval: 86400
+  acl4ssr-disneyplus:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/DisneyPlus.yaml"
+    path: ./ruleset/acl4ssr-disneyplus.yaml
+    interval: 86400
+  acl4ssr-spotify:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Spotify.yaml"
+    path: ./ruleset/acl4ssr-spotify.yaml
+    interval: 86400
+  acl4ssr-telegram:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Telegram.yaml"
+    path: ./ruleset/acl4ssr-telegram.yaml
+    interval: 86400
+  acl4ssr-bahamut:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Bahamut.yaml"
+    path: ./ruleset/acl4ssr-bahamut.yaml
+    interval: 86400
+  acl4ssr-bilibili:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Bilibili.yaml"
+    path: ./ruleset/acl4ssr-bilibili.yaml
+    interval: 86400
+  acl4ssr-iqiyi:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Iqiyi.yaml"
+    path: ./ruleset/acl4ssr-iqiyi.yaml
+    interval: 86400
+
+# 按域名/服务从具体到宽泛排列：命中即止。
+# Claude/Anthropic 域名由 acl4ssr-ai 覆盖（DOMAIN-KEYWORD,anthropic|claude、
+# DOMAIN-SUFFIX claude.ai/claude.com/claudeusercontent.com/anthropic.com 等），不再单列规则。
+rules:
+  # ---------------- 公司域名（内网 DNS） ----------------
+  # 127.0.0.1:53 是公司 VPN 的本地 DNS stub；这条保证 respect-rules 下查它永远直连，
+  # 不会因为「🇨🇳 国内网站」组被切成节点而把内网 DNS 查询送进隧道。
+  - "IP-CIDR,127.0.0.1/32,DIRECT,no-resolve"
+  - "DOMAIN-SUFFIX,momo.com,🏢 公司域名"
+  - "DOMAIN-SUFFIX,wemomo.com,🏢 公司域名"
+  - "DOMAIN-SUFFIX,immomo.com,🏢 公司域名"
+  - "RULE-SET,loyalsoldier-applications,DIRECT"
+  - "RULE-SET,loyalsoldier-private,DIRECT"
+  - "RULE-SET,loyalsoldier-reject,REJECT"
+  - "RULE-SET,acl4ssr-ai,🤖 AI服务"
+  - "RULE-SET,acl4ssr-youtube,📺 流媒体"
+  - "RULE-SET,acl4ssr-netflix,📺 流媒体"
+  - "RULE-SET,acl4ssr-disneyplus,📺 流媒体"
+  - "RULE-SET,acl4ssr-spotify,📺 流媒体"
+  - "RULE-SET,acl4ssr-bahamut,📺 动画疯"
+  - "RULE-SET,acl4ssr-bilibili,🌏 爱奇艺&哔哩哔哩"
+  - "RULE-SET,acl4ssr-iqiyi,🌏 爱奇艺&哔哩哔哩"
+  - "RULE-SET,acl4ssr-telegram,📲 电报"
+  - "RULE-SET,acl4ssr-steamcn,🎮 Steam 登录/下载"
+  - "RULE-SET,acl4ssr-game-download,🎮 Steam 登录/下载"
+  - "RULE-SET,acl4ssr-steam,🎮 Steam 商店/社区"
+  - "RULE-SET,acl4ssr-scholar,🎓学术网站"
+  - "RULE-SET,loyalsoldier-google,🔍 Google"
+  - "RULE-SET,loyalsoldier-icloud,🍎 Apple服务"
+  - "RULE-SET,loyalsoldier-apple,🍎 Apple服务"
+  - "RULE-SET,loyalsoldier-gfw,🚀 节点选择"
+  - "RULE-SET,loyalsoldier-tld-not-cn,🚀 节点选择"
+  - "RULE-SET,loyalsoldier-proxy,🚀 节点选择"
+  - "RULE-SET,loyalsoldier-direct,🇨🇳 国内网站"
+  - "RULE-SET,loyalsoldier-lancidr,🇨🇳 国内网站,no-resolve"
+  - "RULE-SET,loyalsoldier-cncidr,🇨🇳 国内网站,no-resolve"
+  - "RULE-SET,loyalsoldier-telegramcidr,📲 电报,no-resolve"
+  - "GEOIP,LAN,🇨🇳 国内网站,no-resolve"
+  - "GEOIP,CN,🇨🇳 国内网站"
+  - "MATCH,🐟 漏网之鱼"
+
+# ---------------- DNS ----------------
+# 本段经 merge 的 dns 特例逐键覆盖订阅自带 dns（merge.rs use_merge 对 dns 做顶层 extend）。
+# 国内域名 / 内网域名 / 公司域名走国内或内网解析，其余走境外 DoH（经节点，respect-rules）。
+dns:
+  enable: true
+  use-hosts: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - '*.lan'
+    - '*.local'
+    - '*.arpa'
+    - 'time.*.com'
+    - 'ntp.*.com'
+    - 'localhost.ptlogin2.qq.com'
+    - '+.msftconnecttest.com'
+    - '+.msftncsi.com'
+    - '+.market.xiaomi.com'
+    # 公司域名返回内网真实 IP，不进 fake-ip，连接按系统路由直走 VPN 接口
+    - '+.momo.com'
+    - '+.wemomo.com'
+    - '+.immomo.com'
+  ipv6: false
+  respect-rules: true
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  proxy-server-nameserver:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+  nameserver:
+    - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
+  nameserver-policy:
+    # 公司域名优先：必须排在 geosite 之前，否则 geosite:cn 命中时会被抢走（immomo.com 实测）。
+    '+.momo.com':
+      - 127.0.0.1:53
+      - dhcp://en0
+    '+.wemomo.com':
+      - 127.0.0.1:53
+      - dhcp://en0
+    '+.immomo.com':
+      - 127.0.0.1:53
+      - dhcp://en0
+    'geosite:cn':
+      - https://doh.pub/dns-query
+      - https://dns.alidns.com/dns-query
+    'geosite:private':
+      - dhcp://en0
+      - 223.5.5.5
+    '+.v51124-6.qpon':
+      - tcp://e79cbb7a1d29b016eca8f8d5957aa38d8cf660a3.9fe06a.fyi:8080

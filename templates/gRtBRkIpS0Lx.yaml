@@ -1,0 +1,137 @@
+# Profile Enhancement Groups Template for Clash Verge
+#
+# 新增组由本模板前置（prepend），订阅自带组（🔰 选择节点 / 🌏 爱奇艺&哔哩哔哩 /
+# 📺 动画疯 / 🎮 Steam 登录/下载 / 🎮 Steam 商店/社区 / 🌩️ Cloudflare /
+# ☁️ OneDrive / 🎓学术网站 / 🇨🇳 国内网站 / 🛑 拦截广告 / 🐟 漏网之鱼）保持不变。
+# 地区组用 include-all + filter 自动纳入匹配的节点，订阅更新节点后无需改这里。
+# exclude-filter 去掉「免费」与「下载专用」节点（按需求可自行增删）。
+# 注：原 Claude-SG 组已删除——Claude/Anthropic 域名由 acl4ssr-ai 规则集覆盖，
+# 走 🤖 AI服务（默认 🇸🇬 新加坡节点，自动选该地区最快节点）。
+
+prepend:
+# ---------------- 自动选择 / 故障转移 ----------------
+- name: ♻️ 自动选择
+  type: url-test
+  include-all: true
+  exclude-filter: (?i)(免费|下载专用|Ver\.)
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+- name: 🔯 故障转移
+  type: fallback
+  include-all: true
+  exclude-filter: (?i)(免费|下载专用|Ver\.)
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+
+# ---------------- 地区节点组（供各规则组指定） ----------------
+- name: 🇭🇰 香港节点
+  type: url-test
+  include-all: true
+  filter: (?i)(香港|Hong ?Kong)
+  exclude-filter: (?i)(免费|下载专用|Ver\.)
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+- name: 🇯🇵 日本节点
+  type: url-test
+  include-all: true
+  filter: (?i)(日本|Japan)
+  exclude-filter: (?i)(免费|下载专用|Ver\.)
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+- name: 🇸🇬 新加坡节点
+  type: url-test
+  include-all: true
+  filter: (?i)(新加坡|狮城|Singapore)
+  exclude-filter: (?i)(免费|下载专用|Ver\.)
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+- name: 🇺🇸 美国节点
+  type: url-test
+  include-all: true
+  filter: (?i)(美国|美國|United States)
+  exclude-filter: (?i)(免费|下载专用|Ver\.)
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+- name: 🇨🇳 台湾节点
+  type: url-test
+  include-all: true
+  filter: (?i)(台湾|台灣|Taiwan)
+  exclude-filter: (?i)(免费|下载专用|Ver\.)
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+
+# ---------------- 规则组 ----------------
+# 全局兜底：默认走自动选择，可切换成故障转移 / 手动选择 / 直连
+- name: 🚀 节点选择
+  type: select
+  proxies:
+  - ♻️ 自动选择
+  - 🔯 故障转移
+  - 🔰 选择节点
+  - DIRECT
+- name: 🤖 AI服务
+  type: select
+  proxies:
+  - 🇸🇬 新加坡节点
+  - 🇯🇵 日本节点
+  - 🇺🇸 美国节点
+  - ♻️ 自动选择
+  - 🚀 节点选择
+- name: 📺 流媒体
+  type: select
+  proxies:
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇸🇬 新加坡节点
+  - 🇯🇵 日本节点
+  - 🇺🇸 美国节点
+  - ♻️ 自动选择
+  - 🚀 节点选择
+- name: 📲 电报
+  type: select
+  proxies:
+  - 🇸🇬 新加坡节点
+  - 🇭🇰 香港节点
+  - 🇯🇵 日本节点
+  - ♻️ 自动选择
+  - 🚀 节点选择
+- name: 🔍 Google
+  type: select
+  proxies:
+  - 🇭🇰 香港节点
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - ♻️ 自动选择
+  - 🚀 节点选择
+- name: 🍎 Apple服务
+  type: select
+  proxies:
+  - DIRECT
+  - 🚀 节点选择
+  - 🇺🇸 美国节点
+
+# ---------------- 公司域名 -------------
+# momo.com / wemomo.com / immomo.com 等公司域名。这些域名只在公司网络下才有内网解析：
+# 公司 VPN 在 127.0.0.1:53 起本地 stub，momo.com 解析出 10.x / 172.x 内网地址，
+# 公网 DNS 只给 185.81.0.120 这类无效结果。
+# DNS 由 mBhtAwIRqrnJ.yaml 的 nameserver-policy 指向 127.0.0.1:53，
+# 内网地址段已在 clash-verge.yaml 的 tun.route-exclude-address 中排除，
+# 因此这些流量按系统路由走 VPN 接口（utun8），不进 TUN。
+# 默认 DIRECT；不在公司网络时解析会失败，可切到节点应急。
+- name: 🏢 公司域名
+  type: select
+  proxies:
+  - DIRECT
+  - 🚀 节点选择
+  - ♻️ 自动选择
+  - 🔰 选择节点
+
+append: []
+
+delete: []

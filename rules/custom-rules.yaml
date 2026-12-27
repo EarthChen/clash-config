@@ -1,0 +1,16 @@
+# 自写规则摘录（便于在 GitHub 上直接查看/修改）
+#
+# 这不是可直接加载的文件：
+# - 实际生效的是 templates/mBhtAwIRqrnJ.yaml 的 rules 段（merge 模板整体替换订阅自带 rules）
+# - 其余规则来自 rule-providers 的远程链接（Loyalsoldier / ACL4SSR，interval: 86400 由内核自动刷新）
+# - 规则命中后的走法（DIRECT / 组名）写在本文件里，无法远程下发；改完要同步回 merge 模板
+#
+# 顺序要求：公司域名必须排在 geosite 规则集之前，否则会被 geosite:cn 抢走。
+
+rules:
+  # 公司域名：内网真实 IP，走「🏢 公司域名」组（DIRECT）
+  - "DOMAIN-SUFFIX,momo.com,🏢 公司域名"
+  - "DOMAIN-SUFFIX,wemomo.com,🏢 公司域名"
+  - "DOMAIN-SUFFIX,immomo.com,🏢 公司域名"
+  # 公司 VPN 本地 DNS stub（127.0.0.1:53）：保证 respect-rules 下永远直连，不被切进隧道
+  - "IP-CIDR,127.0.0.1/32,DIRECT,no-resolve"

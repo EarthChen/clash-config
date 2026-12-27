@@ -1,0 +1,11 @@
+# Profile Enhancement Rules Template for Clash Verge
+#
+# 当前为空：Clash Verge 2.6.0 的渲染顺序是「先生效本模板 prepend，再由 profile merge
+# 文件整体替换 rules」，因此实际 rules 由 merge 模板 mBhtAwIRqrnJ.yaml 定义，本模板不生效。
+# 原 Claude 规则（指向已删除的 Claude-SG 组）已清空，避免留下悬空组引用。
+
+prepend: []
+
+append: []
+
+delete: []
